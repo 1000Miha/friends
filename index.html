@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my friend?</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .button-container {
+            position: relative;
+            width: 400px;
+            height: 200px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            position: absolute;
+            /* Force fixed size so it cannot grow */
+            width: 100px; 
+            height: 60px;
+            white-space: nowrap;
+        }
+
+        #yesBtn { background-color: #4CAF50; color: white; top: 70px; left: 80px; }
+        #noBtn { background-color: #f44336; color: white; top: 70px; left: 220px; }
+    </style>
+</head>
+<body>
+
+    <h1>Will you be my friend?</h1>
+    <div class="button-container">
+        <button id="yesBtn" onclick="acceptFriend()">Yes</button>
+        <button id="noBtn" onclick="rejectFriend()">No</button>
+    </div>
+    <div id="message"></div>
+
+    <script>
+        function acceptFriend() {
+            document.getElementById('message').innerHTML = "Wait? You actually clicked yes? Text me on TikTok: @ghostcomeback8";
+        }
+
+        function rejectFriend() {
+            const btn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            const container = document.querySelector('.button-container');
+            
+            const yesRect = yesBtn.getBoundingClientRect();
+            let newX, newY;
+
+            // Loop to find a spot that doesn't overlap
+            for (let i = 0; i < 50; i++) {
+                // Random position within the container
+                newX = Math.random() * (container.offsetWidth - btn.offsetWidth);
+                newY = Math.random() * (container.offsetHeight - btn.offsetHeight);
+                
+                // Position the button
+                btn.style.left = newX + 'px';
+                btn.style.top = newY + 'px';
+                
+                const noRect = btn.getBoundingClientRect();
+                
+                // Check overlap
+                const overlap = !(
+                    noRect.right < yesRect.left || 
+                    noRect.left > yesRect.right || 
+                    noRect.bottom < yesRect.top || 
+                    noRect.top > yesRect.bottom
+                );
+
+                if (!overlap) break;
+            }
+        }
+    </script>
+</body>
+</html>
